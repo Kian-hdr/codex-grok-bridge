@@ -1,0 +1,10 @@
+.venv/
+*.egg-info/
+__pycache__/
+build/
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+*.sqlite*
+*.toml.local

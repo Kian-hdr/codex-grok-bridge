@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-grok-bridge"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.20,<2"]
+license = {file="LICENSE"}
+authors = [{name="Kian Konrad"}]
+
+[project.scripts]
+codex-grok-bridge = "bridge:main"
+codex-grok-chat = "chat:main"
+
+[tool.setuptools]
+py-modules = ["bridge","chat"]
