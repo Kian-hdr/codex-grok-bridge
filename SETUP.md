@@ -9,6 +9,7 @@ Start with one private test role named **Atlas**. You need Python 3.11+, a Codex
 ```sh
 git clone https://github.com/Kian-hdr/codex-grok-bridge.git
 cd codex-grok-bridge
+python3 -c 'import sys; assert sys.version_info >= (3,11), "Select Python 3.11 or later"'
 python3 -m venv .venv
 .venv/bin/python -m pip install .
 .venv/bin/python -m unittest -v
@@ -84,7 +85,7 @@ env_vars = ["CODEX_THREAD_ID"]
 tool_timeout_sec = 1000
 ```
 
-See the [Codex MCP reference](https://developers.openai.com/codex/mcp/) for client configuration. Open a fresh Codex chat and check that both tools appear. If the native client lacks the thread ID, use the local command below from **that same Codex terminal**. Never enter a guessed ID.
+See the [Codex MCP reference](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) for client configuration. Open a fresh Codex chat and check that both tools appear. If the native client lacks the thread ID, use the local command below from **that same Codex terminal**. Never enter a guessed ID.
 
 ## 5. Verify delivery
 
@@ -96,8 +97,12 @@ See the [Codex MCP reference](https://developers.openai.com/codex/mcp/) for clie
 For the terminal route, run this **instead of** the first submission from the same Codex chat.
 
 ```sh
-printf '%s' 'Reply with exactly violet. No other actions.' | .venv/bin/codex-grok-chat atlas tutorial_001
-.venv/bin/codex-grok-chat atlas tutorial_001 --resume --wait 0
+if test -n "$CODEX_THREAD_ID"; then
+  printf '%s' 'Reply with exactly violet. No other actions.' | .venv/bin/codex-grok-chat atlas tutorial_001
+  .venv/bin/codex-grok-chat atlas tutorial_001 --resume --wait 0
+else
+  echo "Open the original Codex terminal first"
+fi
 ```
 
 ### If a reply is missing
